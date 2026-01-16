@@ -66,6 +66,7 @@ public class ControllerImpl implements Controller {
     private void oneStepForAllPrg(List<ProgramState> prgList) throws InterruptedException {
         prgList.forEach(prg -> {
             try {
+
                 repository.logProgramStateExecution(prg);
                 System.out.println(prg);
             } catch (MyException e) {
@@ -91,14 +92,15 @@ public class ControllerImpl implements Controller {
 
         prgList.addAll(newPrgList);
 
-        prgList.forEach(prg -> {
-            try {
-                repository.logProgramStateExecution(prg);
-                System.out.println(prg);
-            } catch (MyException e) {
-                System.out.println(e.getMessage());
-            }
-        });
+//        prgList.forEach(prg -> {
+//            try {
+//
+//                repository.logProgramStateExecution(prg);
+//                System.out.println(prg);
+//            } catch (MyException e) {
+//                System.out.println(e.getMessage());
+//            }
+//        });
 
         repository.setPrgList(prgList);
     }
@@ -110,7 +112,7 @@ public class ControllerImpl implements Controller {
         while (!prgList.isEmpty()) {
             List<Integer> allSymTableAddresses = prgList.stream()
                     .flatMap(p -> getAddrFromSymTable(p.symbolTable().getContent().values()).stream())
-                    .collect(Collectors.toList());
+                    .collect(Collectors .toList());
 
             if (!prgList.isEmpty()) {
                 prgList.get(0).heap().setContent(
@@ -120,6 +122,7 @@ public class ControllerImpl implements Controller {
 
             try {
                 oneStepForAllPrg(prgList);
+
             } catch (InterruptedException e) {
                 throw new MyException("Concurrent execution interrupted: " + e.getMessage());
             }
