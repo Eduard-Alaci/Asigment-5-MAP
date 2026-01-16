@@ -27,8 +27,10 @@ public record NewStatement(String varName, Expression expression) implements Sta
 
         int addr = heap.allocate(val);
         symTable.update(varName, new RefValue(addr, refType.getInner()));
-        return state;
+
+        return null;
     }
+
     @Override
     public String toString() { return "new(" + varName + ", " + expression + ")"; }
 }

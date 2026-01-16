@@ -172,7 +172,7 @@ public class Interpreter {
         ControllerImpl ctr7 = new ControllerImpl(new RepositoryImpl("log7.txt"));
         ctr7.addProgram(prg7);
 
-        // Example 8: Concurrent Execution (Fork) - Previously Ex 9
+        // Example 8: Concurrent Execution (Fork)
         // int v; Ref int a; v=10; new(a,22);
         // fork(wH(a,30); v=32; print(v); print(rH(a)));
         // print(v); print(rH(a))
